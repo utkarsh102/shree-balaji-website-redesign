@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Balaji Enterprises Pvt. Ltd. — Construction Materials & Equipment Rental, Delhi NCR</title>
+  <meta name="description" content="Premier supplier of construction materials (bricks, cement, sand, gravel) and equipment rental (JCB, tractor, trucks) across Delhi, Noida, Gurgaon, Faridabad, Ghaziabad & Greater Noida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #f1f5f9;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       CSS CUSTOM PROPERTIES
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary:   #0a0a0f;
+      --bg-secondary: #111827;
+      --bg-card:      #1e2a3a;
+      --gold:         #f59e0b;
+      --gold-light:   #fbbf24;
+      --gold-dark:    #d97706;
+      --text:         #f1f5f9;
+      --text-muted:   #94a3b8;
+      --border:       rgba(245, 158, 11, 0.15);
+      --border-hover: rgba(245, 158, 11, 0.5);
+      --glow:         0 0 30px rgba(245, 158, 11, 0.2);
+      --glow-strong:  0 0 50px rgba(245, 158, 11, 0.35);
+      --radius:       12px;
+      --radius-lg:    20px;
+      --transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ═══════════════════════════════════════════
+       UTILITY CLASSES
+    ═══════════════════════════════════════════ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-sm { padding: 60px 0; }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--border-hover);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+    .gold { color: var(--gold); }
+    .gold-gradient {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      border: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #000;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(241, 245, 249, 0.25);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+    .nav-logo-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      line-height: 1;
+    }
+    .nav-logo-name span { color: var(--gold); }
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+      border-radius: 2px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 10, 15, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 2rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    /* Grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
+    }
+
+    /* Glow orbs */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; text-align: center; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid var(--border-hover);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+    .hero-badge::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulse-dot 2s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Hero bottom stats strip */
+    .hero-stats-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      background: rgba(30, 42, 58, 0.7);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .hero-stats-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-icon { color: var(--gold); font-size: 1.2rem; }
+    .hero-stat-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .hero-stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ═══════════════════════════════════════════
+       STATS COUNTER SECTION
+    ═══════════════════════════════════════════ */
+    #stats {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 70px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      display: block;
+    }
+    .stat-suffix {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════
+       PRODUCTS SECTION
+    ═══════════════════════════════════════════ */
+    #products { background: var(--bg-primary); }
+    .section-header { margin-bottom: 60px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    .gold-line {
+      display: inline-block;
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .center .gold-line { width: 80px; margin: 0 auto 20px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+    .product-card:hover { transform: translateY(-8px); border-color: var(--border-hover); box-shadow: var(--glow); }
+    .product-card:hover::before { transform: scaleX(1); }
+
+    .product-icon {
+      width: 64px; height: 64px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-icon {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--border-hover);
+    }
+    .product-icon svg { width: 32px; height: 32px; color: var(--gold); }
+
+    .product-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* ═══════════════════════════════════════════
+       EQUIPMENT SECTION
+    ═══════════════════════════════════════════ */
+    #equipment { background: var(--bg-secondary); }
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .equipment-card {
+      background: rgba(10, 10, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .equipment-card:hover { transform: translateY(-6px); border-color: var(--border-hover); box-shadow: var(--glow); }
+
+    .equipment-visual {
+      height: 180px;
+      background: linear-gradient(135deg, #1e2a3a, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .equipment-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(10,10,15,0.8));
+    }
+    .equipment-visual svg { width: 80px; height: 80px; color: var(--gold); opacity: 0.9; position: relative; z-index: 1; }
+    .equipment-body { padding: 28px; }
+    .equipment-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .equipment-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .equipment-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════ */
+    #how-it-works { background: var(--bg-primary); }
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      gap: 0;
+      margin-top: 60px;
+    }
+    .step {
+      text-align: center;
+      padding: 0 20px;
+    }
+    .step-number {
+      width: 72px; height: 72px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      position: relative;
+    }
+    .step-number::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    .step-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .step-arrow {
+      padding-top: 36px;
+      color: var(--gold);
+      opacity: 0.4;
+      font-size: 1.5rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       WHY CHOOSE US
+    ═══════════════════════════════════════════ */
+    #why-us { background: var(--bg-secondary); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .why-card {
+      background: rgba(10, 10, 15, 0.5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: var(--transition);
+      backdrop-filter: blur(8px);
+    }
+    .why-card:hover { border-color: var(--border-hover); transform: translateY(-6px); box-shadow: var(--glow); }
+    .why-icon {
+      width: 56px; height: 56px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .why-icon svg { width: 26px; height: 26px; color: var(--gold); }
+    .why-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .why-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════════
+       SERVICE AREA
+    ═══════════════════════════════════════════ */
+    #service-area { background: var(--bg-primary); }
+    .area-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .area-city-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .area-city {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .area-city:hover { border-color: var(--border-hover); color: var(--gold); }
+    .area-city-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--gold);
+    }
+    /* CSS Map Visual */
+    .map-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(245,158,11,0.06) 0%, transparent 70%);
+    }
+    .map-ring {
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 158, 11, 0.3);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .map-ring-inner {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin-slow 12s linear infinite reverse;
+    }
+    .map-center {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.12);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: none;
+      flex-shrink: 0;
+    }
+    .map-center svg { width: 32px; height: 32px; color: var(--gold); animation: spin-slow 12s linear infinite; }
+    .map-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 24px;
+      position: relative;
+    }
+    .map-radius {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════ */
+    #testimonials { background: var(--bg-secondary); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: rgba(10, 10, 15, 0.5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .testi-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+    .testi-quote-mark {
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 0.7;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .testi-stars { color: var(--gold); letter-spacing: 2px; margin-bottom: 16px; font-size: 1rem; }
+    .testi-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.15);
+      border: 2px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .testi-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .testi-role { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ═══════════════════════════════════════════
+       CONTACT SECTION
+    ═══════════════════════════════════════════ */
+    #contact { background: var(--bg-primary); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .contact-eyebrow {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .contact-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .contact-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .contact-info-cards { display: flex; flex-direction: column; gap: 16px; }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-card-icon svg { width: 22px; height: 22px; color: var(--gold); }
+    .contact-card-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+    .contact-card-value { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; }
+
+    /* Contact big CTA box */
+    .contact-cta-box {
+      background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(251,191,36,0.04));
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .contact-cta-box h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .contact-cta-box p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+    .contact-cta-phone {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .contact-cta-phone:hover { color: var(--gold-light); transform: scale(1.02); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: #06060a;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand { }
+    .footer-logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .footer-logo-text span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+    .footer-col-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .footer-col-title::after {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .footer-contact-item svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-made { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP FAB
+    ═══════════════════════════════════════════ */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 900;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: fab-pulse 3s ease infinite;
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6); animation: none; }
+    @keyframes fab-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 4px 32px rgba(37, 211, 102, 0.65), 0 0 0 8px rgba(37, 211, 102, 0.1); }
+    }
+    .whatsapp-fab svg { width: 30px; height: 30px; color: white; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .area-layout { grid-template-columns: 1fr; gap: 48px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .nav-links, .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .stat-item:last-child { border-top: 1px solid var(--border); }
+      .steps-wrapper { grid-template-columns: 1fr; }
+      .step-arrow { display: none; }
+      .hero-stats-strip { position: relative; }
+      .hero-stat { padding: 8px 16px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .area-city-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .hero-ctas .btn { width: 100%; max-width: 300px; justify-content: center; }
+      .contact-cta-phone { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════
+     WHATSAPP FLOATING BUTTON
+═══════════════════════════════════════════ -->
+<a
+  href="https://wa.me/919811422895?text=Hello%2C%20I%20am%20interested%20in%20your%20construction%20materials%20or%20equipment%20rental%20services."
+  class="whatsapp-fab"
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat on WhatsApp"
+>
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-name">Shree <span>Balaji</span></div>
+        <div class="nav-logo-sub">Enterprises Pvt. Ltd.</div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#service-area">Coverage</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-gold btn-sm nav-cta-desktop">Get a Quote</a>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+  <a href="#products" class="mobile-link">Products</a>
+  <a href="#equipment" class="mobile-link">Equipment</a>
+  <a href="#how-it-works" class="mobile-link">How It Works</a>
+  <a href="#service-area" class="mobile-link">Coverage</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#contact" class="btn btn-gold" style="margin-top:12px;">Get a Quote →</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-badge reveal">
+        Est. 2008 &nbsp;·&nbsp; Delhi NCR's Trusted Construction Partner
+      </div>
+
+      <h1 class="hero-title reveal reveal-delay-1">
+        Build Strong.<br>
+        <span class="gold-gradient">Build Smart.</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2">
+        Premium construction materials &amp; professional equipment rental —
+        delivered across Delhi, Noida, Gurgaon, Faridabad &amp; beyond.
+      </p>
+
+      <div class="hero-ctas reveal reveal-delay-3">
+        <a href="#contact" class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.86a2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Request a Quote
+        </a>
+        <a href="#products" class="btn btn-outline">
+          Explore Products
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip pinned to bottom -->
+  <div class="hero-stats-strip">
+    <div class="container">
+      <div class="hero-stats-inner">
+        <div class="hero-stat">
+          <span class="hero-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </span>
+          <div>
+            <div class="hero-stat-text">500+ Projects</div>
+            <div class="hero-stat-sub">Completed</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          </span>
+          <div>
+            <div class="hero-stat-text">50 km Radius</div>
+            <div class="hero-stat-sub">Service Area</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </span>
+          <div>
+            <div class="hero-stat-text">4.5★ Rating</div>
+            <div class="hero-stat-sub">100+ Reviews</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </span>
+          <div>
+            <div class="hero-stat-text">Mon–Sat</div>
+            <div class="hero-stat-sub">7 AM – 7 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ANIMATED STATS COUNTER
+═══════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-number" data-target="500" data-suffix="+">0</span>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number" data-target="18" data-suffix="+">0</span>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number" data-target="6" data-suffix="">0</span>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number" data-target="100" data-suffix="+">0</span>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRODUCTS — CONSTRUCTION MATERIALS
+═══════════════════════════════════════════ -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="gold-line"></div>
+      <div class="section-label">Construction Materials</div>
+      <h2 class="section-title">Quality Materials,<br><span class="gold-gradient">Every Project</span></h2>
+      <p class="section-sub">
+        Sourced from certified suppliers, our materials meet the highest construction standards — ensuring your builds last generations.
+      </p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Bricks -->
+      <div class="product-card reveal">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="7" width="20" height="4" rx="1"/>
+            <rect x="2" y="13" width="20" height="4" rx="1"/>
+            <line x1="8" y1="7" x2="8" y2="11"/>
+            <line x1="16" y1="13" x2="16" y2="17"/>
+          </svg>
+        </div>
+        <div class="product-name">Construction Bricks</div>
+        <p class="product-desc">High-quality, load-bearing bricks for residential, commercial, and industrial construction. Uniform size and superior compressive strength.</p>
+        <a href="#contact" class="btn btn-outline btn-sm">Enquire Now →</a>
+      </div>
+
+      <!-- Cement -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 20l3-8h12l3 8H3z"/>
+            <path d="M8 12V8a4 4 0 018 0v4"/>
+            <line x1="12" y1="8" x2="12" y2="4"/>
+          </svg>
+        </div>
+        <div class="product-name">Premium Cement</div>
+        <p class="product-desc">OPC and PPC grade cement from trusted brands, ideal for foundations, columns, slabs, and all structural concrete applications.</p>
+        <a href="#contact" class="btn btn-outline btn-sm">Enquire Now →</a>
+      </div>
+
+      <!-- Sand -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 20h20"/>
+            <path d="M4 20c0-6 4-10 8-14"/>
+            <path d="M20 20c0-6-4-10-8-14"/>
+            <circle cx="12" cy="8" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="product-name">Construction Sand</div>
+        <p class="product-desc">Washed, graded river sand and M-sand for plastering, mortar, and concrete — sourced for optimal workability and strength.</p>
+        <a href="#contact" class="btn btn-outline btn-sm">Enquire Now →</a>
+      </div>
+
+      <!-- Gravel -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="8" cy="14" r="3"/>
+            <circle cx="16" cy="14" r="3"/>
+            <circle cx="12" cy="9" r="2.5"/>
+            <path d="M3 20h18"/>
+          </svg>
+        </div>
+        <div class="product-name">Gravel &amp; Aggregates</div>
+        <p class="product-desc">Crushed stone, coarse aggregates, and gravel for concrete mixing, road construction, drainage, and sub-base applications.</p>
+        <a href="#contact" class="btn btn-outline btn-sm">Enquire Now →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     EQUIPMENT RENTAL
+═══════════════════════════════════════════ -->
+<section id="equipment" class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="gold-line"></div>
+      <div class="section-label">Equipment Rental</div>
+      <h2 class="section-title">Heavy Machinery,<br><span class="gold-gradient">Ready to Deploy</span></h2>
+      <p class="section-sub">
+        Modern, well-maintained equipment available for hire across Delhi NCR — flexible scheduling, competitive daily rates.
+      </p>
+    </div>
+
+    <div class="equipment-grid">
+
+      <!-- JCB -->
+      <div class="equipment-card reveal">
+        <div class="equipment-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1" y="14" width="22" height="4" rx="1"/>
+            <path d="M4 14V10l4-4h6l2 2v6"/>
+            <path d="M14 10l4-4 2 4"/>
+            <circle cx="5" cy="20" r="2"/>
+            <circle cx="19" cy="20" r="2"/>
+          </svg>
+        </div>
+        <div class="equipment-body">
+          <div class="equipment-tag">Excavation</div>
+          <div class="equipment-name">JCB Excavator</div>
+          <p class="equipment-desc">Versatile backhoe loaders and excavators for digging foundations, trenching, demolition, and site clearing across all project scales.</p>
+          <a href="#contact" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+
+      <!-- Tractor Trolley -->
+      <div class="equipment-card reveal reveal-delay-1">
+        <div class="equipment-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="10" width="14" height="8" rx="1"/>
+            <rect x="12" y="12" width="9" height="6" rx="1"/>
+            <circle cx="6" cy="20" r="2"/>
+            <circle cx="18" cy="20" r="2"/>
+            <path d="M4 10V7l3-3h5v6"/>
+          </svg>
+        </div>
+        <div class="equipment-body">
+          <div class="equipment-tag">Material Transport</div>
+          <div class="equipment-name">Tractor Trolley</div>
+          <p class="equipment-desc">High-capacity tractor trolleys for moving bulk construction materials — bricks, sand, gravel — efficiently across job sites and roads.</p>
+          <a href="#contact" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+
+      <!-- Trucks -->
+      <div class="equipment-card reveal reveal-delay-2">
+        <div class="equipment-visual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 3h15v13H1z"/>
+            <path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="equipment-body">
+          <div class="equipment-tag">Shifting & Logistics</div>
+          <div class="equipment-name">Transport Trucks</div>
+          <p class="equipment-desc">Heavy-duty trucks for large-volume material transport and project-site shifting — reliable, GPS-tracked, and driver-operated.</p>
+          <a href="#contact" class="btn btn-gold btn-sm">Book Now →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════ -->
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="gold-line"></div>
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-title">From Enquiry to<br><span class="gold-gradient">Delivery in 3 Steps</span></h2>
+    </div>
+
+    <div class="steps-wrapper">
+
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <div class="step-title">Contact Us</div>
+        <p class="step-desc">Call, WhatsApp, or fill out our contact form with your material requirements or equipment rental needs.</p>
+      </div>
+
+      <div class="step-arrow reveal">→</div>
+
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <div class="step-title">Get Your Quote</div>
+        <p class="step-desc">We assess your requirements and provide a competitive, transparent quote — no hidden charges.</p>
+      </div>
+
+      <div class="step-arrow reveal reveal-delay-1">→</div>
+
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <div class="step-title">Delivery &amp; Dispatch</div>
+        <p class="step-desc">Materials delivered or equipment dispatched to your site on time, every time — across Delhi NCR.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY CHOOSE US
+═══════════════════════════════════════════ -->
+<section id="why-us" class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="gold-line"></div>
+      <div class="section-label">Our Advantage</div>
+      <h2 class="section-title">Why Contractors Choose<br><span class="gold-gradient">Shree Balaji</span></h2>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22,4 12,14.01 9,11.01"/>
+          </svg>
+        </div>
+        <div class="why-title">Quality Assured</div>
+        <p class="why-desc">Every material batch is sourced from certified suppliers, ensuring consistent quality that meets IS standards for structural safety.</p>
+      </div>
+
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+          </svg>
+        </div>
+        <div class="why-title">Wide Coverage</div>
+        <p class="why-desc">Operating across a 50km radius — Delhi, Noida, Gurgaon, Faridabad, Ghaziabad, and Greater Noida — we reach your site wherever it is.</p>
+      </div>
+
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+        </div>
+        <div class="why-title">Timely Delivery</div>
+        <p class="why-desc">Construction waits for no one. We pride ourselves on punctual deliveries that keep your project timelines on track.</p>
+      </div>
+
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <div class="why-title">Competitive Rates</div>
+        <p class="why-desc">Transparent, market-aligned pricing with bulk order discounts available. No surprise fees — just honest rates for honest work.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICE AREA
+═══════════════════════════════════════════ -->
+<section id="service-area" class="section">
+  <div class="container">
+    <div class="area-layout">
+
+      <div>
+        <div class="gold-line reveal"></div>
+        <div class="section-label reveal">Service Coverage</div>
+        <h2 class="section-title reveal">We Deliver Across<br><span class="gold-gradient">Delhi NCR</span></h2>
+        <p class="section-sub reveal" style="margin-bottom:0;">
+          Based near Noida, we cover a 50 km radius — serving builders, contractors, and developers across the entire National Capital Region.
+        </p>
+        <div class="area-city-grid">
+          <div class="area-city reveal"><span class="area-city-dot"></span> Delhi</div>
+          <div class="area-city reveal reveal-delay-1"><span class="area-city-dot"></span> Noida</div>
+          <div class="area-city reveal reveal-delay-2"><span class="area-city-dot"></span> Gurgaon</div>
+          <div class="area-city reveal reveal-delay-3"><span class="area-city-dot"></span> Faridabad</div>
+          <div class="area-city reveal reveal-delay-1"><span class="area-city-dot"></span> Ghaziabad</div>
+          <div class="area-city reveal reveal-delay-2"><span class="area-city-dot"></span> Greater Noida</div>
+        </div>
+      </div>
+
+      <div class="map-visual reveal">
+        <div class="map-ring">
+          <div class="map-ring-inner">
+            <div class="map-center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="map-label">Delhi NCR Region</div>
+        <div class="map-radius">50 km service radius · 6 major cities</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="gold-line"></div>
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">Trusted by Builders<br><span class="gold-gradient">Across Delhi NCR</span></h2>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Shree Balaji has been our go-to supplier for over three years. The brick quality is consistently excellent and deliveries always arrive on schedule — exactly what you need on a busy construction site.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rajesh Sharma</div>
+            <div class="testi-role">Civil Contractor, Noida</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">We rented a JCB for our foundation work in Greater Noida — the machine was in great condition, the operator was professional, and the rate was very fair. Will definitely use again.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Amit Verma</div>
+            <div class="testi-role">Site Engineer, Greater Noida</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">★★★★⭑</div>
+        <p class="testi-text">Best prices in the NCR for bulk cement and sand. Their team is responsive and transparent about pricing. Highly recommend for any developer looking for reliable material supply.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Agarwal</div>
+            <div class="testi-role">Project Manager, Gurgaon</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <div>
+        <div class="contact-eyebrow reveal">Get In Touch</div>
+        <h2 class="contact-title reveal">Ready to Start<br><span class="gold-gradient">Your Project?</span></h2>
+        <p class="contact-sub reveal">
+          Reach out for a free quote on materials or equipment rental. Our team is available Monday to Saturday, 7 AM to 7 PM.
+        </p>
+
+        <div class="contact-info-cards">
+          <a href="tel:+919811422895" class="contact-card reveal">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.86a2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Call / WhatsApp</div>
+              <div class="contact-card-value">+91 98114 22895</div>
+            </div>
+          </a>
+
+          <a href="mailto:shreebalaji1119@gmail.com" class="contact-card reveal reveal-delay-1">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value">shreebalaji1119@gmail.com</div>
+            </div>
+          </a>
+
+          <div class="contact-card reveal reveal-delay-2">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Business Hours</div>
+              <div class="contact-card-value">Mon – Sat, 7:00 AM – 7:00 PM</div>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=28.6428609,77.3485436" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-3">
+            <div class="contact-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-card-label">Location</div>
+              <div class="contact-card-value">Near Noida, Delhi NCR ↗</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-cta-box reveal">
+        <div style="font-size:3rem; margin-bottom:16px;">🏗️</div>
+        <h3>Talk to Us Directly</h3>
+        <p>Call or WhatsApp for instant quotes on bulk materials and equipment hire.</p>
+        <a href="tel:+919811422895" class="contact-cta-phone">+91 98114 22895</a>
+        <a
+          href="https://wa.me/919811422895?text=Hello%2C%20I%20need%20a%20quote%20for%20construction%20materials%20or%20equipment%20rental."
+          class="btn btn-gold"
+          target="_blank"
+          rel="noopener"
+          style="width:100%; justify-content:center;"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo-text">Shree <span>Balaji</span> Enterprises</div>
+        <div class="footer-tagline">Pvt. Ltd. · Delhi NCR</div>
+        <p class="footer-desc">
+          Premier supplier of construction materials and equipment rental services across Delhi, Noida, Gurgaon, Faridabad, Ghaziabad, and Greater Noida.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#products">Construction Materials</a></li>
+          <li><a href="#equipment">Equipment Rental</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#service-area">Service Area</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#products">Construction Bricks</a></li>
+          <li><a href="#products">Premium Cement</a></li>
+          <li><a href="#products">Construction Sand</a></li>
+          <li><a href="#products">Gravel &amp; Aggregates</a></li>
+          <li><a href="#equipment">JCB Excavator</a></li>
+          <li><a href="#equipment">Tractor Trolley</a></li>
+          <li><a href="#equipment">Transport Trucks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.01 2.86a2 2 0 012-2.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+91 98114 22895</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Near Noida, Delhi NCR</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>shreebalaji1119@gmail.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          <span>Mon–Sat: 7 AM – 7 PM</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2008–2026 Shree Balaji Enterprises Pvt. Ltd. All rights reserved.</div>
+      <div class="footer-made">shreebalajiindia.co.in</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+  /* ── Navbar scroll effect ─────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  /* ── Mobile nav toggle ────────────────────── */
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileClose = document.getElementById('mobileNavClose');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileNav.classList.toggle('open');
+    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  mobileClose.addEventListener('click', closeMobileNav);
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  function closeMobileNav() {
+    hamburger.classList.remove('active');
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Scroll reveal (IntersectionObserver) ─── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ── Animated counters ───────────────────── */
+  function animateCounter(el, target, suffix, duration) {
+    let start = 0;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterEls = document.querySelectorAll('.stat-number[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        animateCounter(el, target, suffix, 1600);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  /* ── Smooth scroll for anchor links ─────── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80; // navbar height
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
